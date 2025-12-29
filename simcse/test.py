@@ -61,7 +61,7 @@ def test(testfile, pretrained, pool_type, dropout_rate, model_path, max_length):
     model.load_state_dict(torch.load(model_path)['model_state_dict'])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    test_corr = eval(model, tokenizer, test_loader, device, max_length)
+    test_corr = eval(model, tokenizer, test_loader, device, max_length)  # @BUG_HERE
     print("test corr: {}".format(test_corr))
     
 

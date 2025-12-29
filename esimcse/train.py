@@ -136,7 +136,7 @@ def repeat_word(tokenizer, sentence, dup_rate):
     return dup_sentence
 
 
-def eval(model, tokenizer, dev_loader, args):
+def evaluate_model(model, tokenizer, dev_loader, args):
     model.eval()
     model.to(args.device)
     
@@ -250,7 +250,7 @@ def train(args):
             batch_idx += 1
             
         avg_epoch_loss = np.mean(epoch_losses)
-        dev_corr = eval(query_encoder, tokenizer, dev_loader, args)
+        dev_corr = evaluate_model(query_encoder, tokenizer, dev_loader, args)
         logger.info("epoch: {}, avg loss: {}, dev corr: {}".format(epoch, avg_epoch_loss, dev_corr))
         # if avg_epoch_loss <= best_loss and dev_corr >= best_corr:
         if dev_corr >= best_corr:

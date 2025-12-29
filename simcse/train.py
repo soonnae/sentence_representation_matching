@@ -140,7 +140,7 @@ def train(args):
             if batch_idx % args.display_interval == 0:
                 logger.info("epoch: {}, batch: {}, loss: {}".format(epoch, batch_idx, batch_loss.item()))
         avg_epoch_loss = np.mean(epoch_losses)
-        dev_corr = eval(model, tokenizer, dev_loader, args)
+        dev_corr = eval(model, tokenizer, dev_loader, args)  # @BUG_HERE
         logger.info("epoch: {}, avg loss: {}, dev corr: {}".format(epoch, avg_epoch_loss, dev_corr))
         if dev_corr >= best_corr and avg_epoch_loss <= best_loss:
             best_corr = dev_corr
